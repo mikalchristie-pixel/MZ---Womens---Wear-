@@ -41,7 +41,174 @@ footer{background:#302431;color:#fff;text-align:center;padding:28px 6%;line-heig
 <div class="category"><div class="symbol">💗</div><h3>Bras</h3><p id="bras">Everyday innerwear essentials</p></div>
 <div class="category"><div class="symbol">🌸</div><h3>Panties</h3><p id="panties">Comfort-first everyday essentials</p></div>
 </div>
-<div class="note"><strong id="products">Our first collection is being prepared!</strong><br><span id="details">Product photos, sizes, colours and prices will be added soon. Message us on WhatsApp for current availability.</span></div>
+<div class="note"><strong id="products"><div id="mz-products">
+  <p>Loading our collection...</p>
+</div>
+
+<style>
+  #mz-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    padding: 20px 0;
+  }
+
+  .mz-product {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    color: #222;
+    text-align: left;
+  }
+
+  .mz-product img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    background: #f7f7f7;
+  }
+
+  .mz-product-info {
+    padding: 13px;
+  }
+
+  .mz-product-info h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+  }
+
+  .mz-product-category {
+    color: #956078;
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .mz-product-price {
+    font-weight: bold;
+    font-size: 17px;
+  }
+
+  .mz-product-mrp {
+    color: #888;
+    text-decoration: line-through;
+    font-size: 13px;
+    margin-left: 7px;
+  }
+
+  .mz-product-details {
+    color: #666;
+    font-size: 13px;
+    margin: 8px 0;
+  }
+
+  .mz-order-button {
+    display: block;
+    background: #258b54;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 12px;
+    font-weight: bold;
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const MZ_SUPABASE_URL = "https://apohhgoopkizrvrzzymv.supabase.co";
+  const MZ_SUPABASE_KEY = "sb_publishable_SRMZ4puH9mRgWIoVwc0vhg_aPQPrp6i";
+
+  const mzSupabase = window.supabase.createClient(
+    MZ_SUPABASE_URL,
+    MZ_SUPABASE_KEY
+  );
+
+  function mzSafe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function (char) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[char];
+    });
+  }
+
+  async function loadMZProducts() {
+    const container = document.getElementById("mz-products");
+
+    const { data: products, error } = await mzSupabase
+      .from("products")
+      .select("id, name, category, price, mrp, sizes, colors, description, image_url")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("M&Z product loading error:", error);
+      container.innerHTML = "<p>Products could not be loaded. Please try again later.</p>";
+      return;
+    }
+
+    if (!products || products.length === 0) {
+      container.innerHTML = "<p>New collection coming soon. Please check back!</p>";
+      return;
+    }
+
+    container.innerHTML = products.map(function (product) {
+      const sizes = Array.isArray(product.sizes)
+        ? product.sizes.join(", ")
+        : (product.sizes || "");
+
+      const colors = Array.isArray(product.colors)
+        ? product.colors.join(", ")
+        : (product.colors || "");
+
+      const details = [
+        sizes ? "Sizes: " + mzSafe(sizes) : "",
+        colors ? "Colours: " + mzSafe(colors) : "",
+        product.description ? mzSafe(product.description) : ""
+      ].filter(Boolean).join(" · ");
+
+      const image = product.image_url
+        ? `<img src="${mzSafe(product.image_url)}" alt="${mzSafe(product.name)}" loading="lazy">`
+        : "";
+
+      const mrp = product.mrp && Number(product.mrp) > Number(product.price)
+        ? `<span class="mz-product-mrp">₹${mzSafe(product.mrp)}</span>`
+        : "";
+
+      const message = encodeURIComponent(
+        "Hello M&Z! I am interested in " + product.name
+      );
+
+      return `
+        <article class="mz-product">
+          ${image}
+          <div class="mz-product-info">
+            <div class="mz-product-category">${mzSafe(product.category)}</div>
+            <h3>${mzSafe(product.name)}</h3>
+            <div class="mz-product-price">
+              ₹${mzSafe(product.price)}
+              ${mrp}
+            </div>
+            <div class="mz-product-details">${details}</div>
+            <a class="mz-order-button"
+               href="https://wa.me/919727810735?text=${message}"
+               target="_blank" rel="noopener">
+              Enquire on WhatsApp
+            </a>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  loadMZProducts();
+</script></strong><br><span id="details">Product photos, sizes, colours and prices will be added soon. Message us on WhatsApp for current availability.</span></div>
 </main>
 <footer><strong>M&Z Women's Wear</strong><br>First Floor, Shop No. 2, Om Arcade, Above Lucky Hair Art,<br>Opp. Prisha Watch, I. G. Marg, Nadiad<br>WhatsApp: <a href="https://wa.me/9727720735">9727720735</a></footer>
 <script>
