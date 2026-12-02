@@ -11,18 +11,15 @@
 :root{--ink:#2c2030;--pink:#f7dce8;--rose:#b94f7c;--cream:#fffaf7;--lilac:#eee6f7}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink)}
-
 header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;background:#fff;position:sticky;top:0;z-index:2;box-shadow:0 2px 14px #0000000a}
 .logo{font-size:23px;font-weight:800;letter-spacing:1px}
 .logo span{color:var(--rose)}
 .lang button{border:1px solid #e6c6d5;background:white;padding:8px 12px;border-radius:20px;cursor:pointer}
-
 .hero{padding:54px 7%;background:linear-gradient(115deg,#f9e2ec,#f1eafa);text-align:center}
 .hero small{letter-spacing:2px;text-transform:uppercase;color:#8c4968;font-weight:bold}
 h1{font-size:clamp(34px,6vw,58px);margin:12px 0}
 .hero p{font-size:17px;line-height:1.6;max-width:650px;margin:0 auto 22px}
 .cta{display:inline-block;background:var(--rose);color:white;text-decoration:none;padding:13px 22px;border-radius:28px;font-weight:bold}
-
 main{max-width:1100px;margin:auto;padding:38px 5%}
 .intro{text-align:center;margin-bottom:26px}
 .intro h2{font-size:30px;margin:0 0 8px}
@@ -31,79 +28,29 @@ main{max-width:1100px;margin:auto;padding:38px 5%}
 .symbol{font-size:34px;margin-bottom:10px}
 .category h3{margin:0 0 7px;font-size:20px}
 .category p{margin:0;color:#725e6a;font-size:14px;line-height:1.45}
-
 .note{margin:30px 0;background:#fff;border-radius:16px;padding:20px;text-align:center;border:1px dashed #d7a9bd}
 
-/* Product catalogue */
 #mz-products{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
   gap:18px;
   padding:20px 0;
 }
-
-.mz-product{
-  border:1px solid #eee;
-  border-radius:12px;
-  overflow:hidden;
-  background:white;
-  color:#222;
-  text-align:left;
-}
-
-.mz-gallery{
-  display:flex;
-  overflow-x:auto;
-  scroll-snap-type:x mandatory;
-  scrollbar-width:thin;
-  background:#f7f7f7;
-  -webkit-overflow-scrolling:touch;
-}
-
-.mz-gallery img{
-  flex:0 0 100%;
-  width:100%;
-  height:260px;
-  object-fit:cover;
-  display:block;
-  scroll-snap-align:start;
-}
-
-.mz-gallery-count{
-  font-size:11px;
-  color:#956078;
-  text-align:center;
-  padding:5px;
-  background:#fff7fa;
-}
-
+.mz-product{border:1px solid #eee;border-radius:12px;overflow:hidden;background:white;color:#222;text-align:left}
+.mz-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;background:#f7f7f7;-webkit-overflow-scrolling:touch}
+.mz-gallery img{flex:0 0 100%;width:100%;height:260px;object-fit:cover;display:block;scroll-snap-align:start}
+.mz-gallery-count{font-size:11px;color:#956078;text-align:center;padding:5px;background:#fff7fa}
 .mz-product-info{padding:13px}
 .mz-product-info h3{margin:0 0 8px;font-size:17px}
 .mz-product-category{color:#956078;font-size:12px;margin-bottom:8px}
 .mz-product-price{font-weight:bold;font-size:17px}
 .mz-product-mrp{color:#888;text-decoration:line-through;font-size:13px;margin-left:7px}
 .mz-product-details{color:#666;font-size:13px;margin:8px 0;line-height:1.5}
-
-.mz-order-button{
-  display:block;
-  background:#258b54;
-  color:white;
-  text-align:center;
-  padding:10px;
-  border-radius:7px;
-  text-decoration:none;
-  margin-top:12px;
-  font-weight:bold;
-}
+.mz-order-button{display:block;background:#258b54;color:white;text-align:center;padding:10px;border-radius:7px;text-decoration:none;margin-top:12px;font-weight:bold}
 
 footer{background:#302431;color:#fff;text-align:center;padding:28px 6%;line-height:1.8}
 footer a{color:#ffd9e9}
-
-@media(max-width:520px){
-  header{padding:14px 5%}
-  .logo{font-size:19px}
-  .hero{padding:42px 6%}
-}
+@media(max-width:520px){header{padding:14px 5%}.logo{font-size:19px}.hero{padding:42px 6%}}
 </style>
 </head>
 
@@ -121,53 +68,21 @@ footer a{color:#ffd9e9}
   <small id="eyebrow">EVERYDAY STYLE • COMFORT • CONFIDENCE</small>
   <h1 id="headline">Your Style, Your Comfort</h1>
   <p id="subline">Explore everyday essentials and feel-good styles — from nightwear and co-ord sets to shorts sets and innerwear.</p>
-
-  <a class="cta"
-     href="https://wa.me/919727720735?text=Hello%20M%26Z%20Women%27s%20Wear%2C%20I%20would%20like%20to%20enquire%20about%20your%20collection."
-     id="shop">
-     Enquire on WhatsApp
-  </a>
+  <a class="cta" href="https://wa.me/919727720735?text=Hello%20M%26Z%20Women%27s%20Wear%2C%20I%20would%20like%20to%20enquire%20about%20your%20collection." id="shop">Buy on WhatsApp</a>
 </section>
 
 <main>
-
   <div class="intro">
     <h2 id="collection">Explore Our Collection</h2>
     <p id="choose">Find your everyday favourites</p>
   </div>
 
   <div class="grid">
-
-    <div class="category">
-      <div class="symbol">🌙</div>
-      <h3>Nightwear</h3>
-      <p id="night">Soft comfort for relaxing nights</p>
-    </div>
-
-    <div class="category">
-      <div class="symbol">✨</div>
-      <h3>Co-ord Sets</h3>
-      <p id="coord">Easy matching looks for every day</p>
-    </div>
-
-    <div class="category">
-      <div class="symbol">☀️</div>
-      <h3>Shorts Sets</h3>
-      <p id="shorts">Comfortable sets for laid-back days</p>
-    </div>
-
-    <div class="category">
-      <div class="symbol">💗</div>
-      <h3>Bras</h3>
-      <p id="bras">Everyday innerwear essentials</p>
-    </div>
-
-    <div class="category">
-      <div class="symbol">🌸</div>
-      <h3>Panties</h3>
-      <p id="panties">Comfort-first everyday essentials</p>
-    </div>
-
+    <div class="category"><div class="symbol">🌙</div><h3>Nightwear</h3><p id="night">Soft comfort for relaxing nights</p></div>
+    <div class="category"><div class="symbol">✨</div><h3>Co-ord Sets</h3><p id="coord">Easy matching looks for every day</p></div>
+    <div class="category"><div class="symbol">☀️</div><h3>Shorts Sets</h3><p id="shorts">Comfortable sets for laid-back days</p></div>
+    <div class="category"><div class="symbol">💗</div><h3>Bras</h3><p id="bras">Everyday innerwear essentials</p></div>
+    <div class="category"><div class="symbol">🌸</div><h3>Panties</h3><p id="panties">Comfort-first everyday essentials</p></div>
   </div>
 
   <div class="note">
@@ -181,18 +96,13 @@ footer a{color:#ffd9e9}
       <p>Loading our collection...</p>
     </div>
   </section>
-
 </main>
 
 <footer>
-  <strong>M&Z Women's Wear</strong>
-  <br>
-  First Floor, Shop No. 2, Om Arcade, Above Lucky Hair Art,
-  <br>
-  Opp. Prisha Watch, I. G. Marg, Nadiad
-  <br>
-  WhatsApp:
-  <a href="https://wa.me/919727720735">9727720735</a>
+  <strong>M&Z Women's Wear</strong><br>
+  First Floor, Shop No. 2, Om Arcade, Above Lucky Hair Art,<br>
+  Opp. Prisha Watch, I. G. Marg, Nadiad<br>
+  WhatsApp: <a href="https://wa.me/919727720735">9727720735</a>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -202,20 +112,11 @@ const MZ_SUPABASE_URL = "https://apohhgoopkizrvrzzymv.supabase.co";
 const MZ_SUPABASE_KEY = "sb_publishable_SRMZ4puH9mRgWIoVwc0vhg_aPQPrp6i";
 const MZ_WHATSAPP = "919727720735";
 
-const mzSupabase = window.supabase.createClient(
-  MZ_SUPABASE_URL,
-  MZ_SUPABASE_KEY
-);
+const mzSupabase = window.supabase.createClient(MZ_SUPABASE_URL, MZ_SUPABASE_KEY);
 
 function mzSafe(value) {
   return String(value ?? "").replace(/[&<>"']/g, function(char) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[char];
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
   });
 }
 
@@ -223,16 +124,11 @@ function mzGetImages(product) {
   if (Array.isArray(product.image_urls) && product.image_urls.length > 0) {
     return product.image_urls.filter(Boolean);
   }
-
-  if (product.image_url) {
-    return [product.image_url];
-  }
-
+  if (product.image_url) return [product.image_url];
   return [];
 }
 
 async function loadMZProducts() {
-
   const container = document.getElementById("mz-products");
 
   const { data: products, error } = await mzSupabase
@@ -242,26 +138,18 @@ async function loadMZProducts() {
 
   if (error) {
     console.error("M&Z product loading error:", error);
-    container.innerHTML =
-      "<p>Products could not be loaded. Please try again later.</p>";
+    container.innerHTML = "<p>Products could not be loaded. Please try again later.</p>";
     return;
   }
 
   if (!products || products.length === 0) {
-    container.innerHTML =
-      "<p>New collection coming soon. Please check back!</p>";
+    container.innerHTML = "<p>New collection coming soon. Please check back!</p>";
     return;
   }
 
   container.innerHTML = products.map(function(product) {
-
-    const sizes = Array.isArray(product.sizes)
-      ? product.sizes.join(", ")
-      : (product.sizes || "");
-
-    const colors = Array.isArray(product.colors)
-      ? product.colors.join(", ")
-      : (product.colors || "");
+    const sizes = Array.isArray(product.sizes) ? product.sizes.join(", ") : (product.sizes || "");
+    const colors = Array.isArray(product.colors) ? product.colors.join(", ") : (product.colors || "");
 
     const details = [
       sizes ? "Sizes: " + mzSafe(sizes) : "",
@@ -275,81 +163,45 @@ async function loadMZProducts() {
       ? `
         <div class="mz-gallery">
           ${images.map(function(url, index) {
-            return `
-              <img
-                src="${mzSafe(url)}"
-                alt="${mzSafe(product.name)} - Photo ${index + 1}"
-                loading="lazy">
-            `;
+            return `<img src="${mzSafe(url)}" alt="${mzSafe(product.name)} - Photo ${index + 1}" loading="lazy">`;
           }).join("")}
         </div>
-        ${images.length > 1
-          ? `<div class="mz-gallery-count">Swipe to see all ${images.length} photos →</div>`
-          : ""}
+        ${images.length > 1 ? `<div class="mz-gallery-count">Swipe to see all ${images.length} photos →</div>` : ""}
       `
       : "";
 
-    const mrp = product.mrp &&
-      Number(product.mrp) > Number(product.price)
+    const mrp = product.mrp && Number(product.mrp) > Number(product.price)
       ? `<span class="mz-product-mrp">₹${mzSafe(product.mrp)}</span>`
       : "";
 
     const productId = mzSafe(product.id);
-
-    const productLink =
-      window.location.origin +
-      window.location.pathname +
-      "#product-" +
-      encodeURIComponent(product.id);
+    const productLink = window.location.origin + window.location.pathname + "#product-" + encodeURIComponent(product.id);
 
     const message = encodeURIComponent(
-      "Hello M&Z! I am interested in " +
-      product.name +
-      ".\nProduct link: " +
-      productLink
+      "Hello M&Z! I am interested in " + product.name +
+      ".\nProduct link: " + productLink
     );
 
     return `
       <article class="mz-product" id="product-${productId}">
-
         ${gallery}
-
         <div class="mz-product-info">
-
-          <div class="mz-product-category">
-            ${mzSafe(product.category)}
-          </div>
-
+          <div class="mz-product-category">${mzSafe(product.category)}</div>
           <h3>${mzSafe(product.name)}</h3>
-
-          <div class="mz-product-price">
-            ₹${mzSafe(product.price)}
-            ${mrp}
-          </div>
-
-          <div class="mz-product-details">
-            ${details}
-          </div>
-
+          <div class="mz-product-price">₹${mzSafe(product.price)} ${mrp}</div>
+          <div class="mz-product-details">${details}</div>
           <a class="mz-order-button"
              href="https://wa.me/${MZ_WHATSAPP}?text=${message}"
-             target="_blank"
-             rel="noopener">
-             Enquire on WhatsApp
+             target="_blank" rel="noopener">
+             Buy on WhatsApp
           </a>
-
         </div>
       </article>
     `;
-
   }).join("");
 
-  // If someone opens a direct product link, scroll to that product.
   if (window.location.hash.startsWith("#product-")) {
-    const target = document.getElementById(
-      decodeURIComponent(window.location.hash.substring(1))
-    );
-
+    const target = document.getElementById(decodeURIComponent(window.location.hash.substring(1)));
     if (target) {
       setTimeout(function() {
         target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -363,12 +215,11 @@ loadMZProducts();
 
 <script>
 const copy = {
-
   en: {
     eyebrow:"EVERYDAY STYLE • COMFORT • CONFIDENCE",
     headline:"Your Style, Your Comfort",
     subline:"Explore everyday essentials and feel-good styles — from nightwear and co-ord sets to shorts sets and innerwear.",
-    shop:"Enquire on WhatsApp",
+    shop:"Buy on WhatsApp",
     collection:"Explore Our Collection",
     choose:"Find your everyday favourites",
     night:"Soft comfort for relaxing nights",
@@ -379,12 +230,11 @@ const copy = {
     products:"Browse our products",
     details:"Message us on WhatsApp for current availability."
   },
-
   gu: {
     eyebrow:"રોજિંદી સ્ટાઇલ • આરામ • આત્મવિશ્વાસ",
     headline:"તમારી સ્ટાઇલ, તમારો આરામ",
     subline:"નાઇટવેર, કો-ઓર્ડ સેટ, શોર્ટ્સ સેટ અને ઇનરવેરની સુંદર પસંદગી જુઓ.",
-    shop:"WhatsApp પર પૂછપરછ કરો",
+    shop:"WhatsApp પર ખરીદી કરો",
     collection:"અમારું કલેક્શન જુઓ",
     choose:"તમારી પસંદગીના રોજિંદા વસ્ત્રો",
     night:"આરામદાયક રાતો માટે સોફ્ટ નાઇટવેર",
@@ -395,17 +245,13 @@ const copy = {
     products:"અમારા પ્રોડક્ટ્સ જુઓ",
     details:"હાલની ઉપલબ્ધતા માટે WhatsApp પર મેસેજ કરો."
   }
-
 };
 
 function setLang(language) {
   for (const [id, value] of Object.entries(copy[language])) {
     const element = document.getElementById(id);
-    if (element) {
-      element.textContent = value;
-    }
+    if (element) element.textContent = value;
   }
-
   document.documentElement.lang = language;
 }
 </script>
