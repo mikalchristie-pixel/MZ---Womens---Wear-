@@ -2,407 +2,667 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M&Z Women's Wear | Nadiad</title>
-<meta name="description" content="Shop nightwear, co-ord sets, shorts sets, bras and panties at M&Z Women's Wear, Nadiad. Order on WhatsApp.">
+<meta name="description" content="Shop women's nightwear, co-ord sets, shorts sets, bras and panties at M&Z Women's Wear, Nadiad.">
 
 <style>
 :root{
-  --ink:#2c2030;
-  --pink:#f7dce8;
-  --rose:#b94f7c;
-  --cream:#fffaf7;
-  --lilac:#eee6f7;
+  --bg:#f7f7f7;
+  --white:#ffffff;
+  --ink:#222222;
+  --muted:#777777;
+  --border:#e8e8e8;
+  --rose:#a94d70;
+  --rose-dark:#873653;
+  --soft-rose:#f8edf1;
+  --green:#16834a;
 }
 
 *{box-sizing:border-box}
 
+html{scroll-behavior:smooth}
+
 body{
   margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--cream);
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
   color:var(--ink);
 }
 
-header{
-  padding:18px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:#fff;
+button,input{font:inherit}
+
+/* HEADER */
+
+.top-header{
+  background:var(--white);
+  border-bottom:1px solid var(--border);
   position:sticky;
   top:0;
-  z-index:2;
-  box-shadow:0 2px 14px #0000000a;
+  z-index:20;
+}
+
+.header-inner{
+  max-width:1450px;
+  margin:auto;
+  padding:14px 4%;
+  display:flex;
+  align-items:center;
+  gap:25px;
 }
 
 .logo{
+  flex-shrink:0;
   font-size:23px;
-  font-weight:800;
+  font-weight:900;
   letter-spacing:1px;
+  color:#222;
+  text-decoration:none;
 }
 
 .logo span{color:var(--rose)}
 
-.lang button{
-  border:1px solid #e6c6d5;
+.search-area{
+  flex:1;
+  display:flex;
+  align-items:center;
+  max-width:650px;
+  height:44px;
+  border:1px solid #d8d8d8;
+  border-radius:6px;
+  overflow:hidden;
   background:white;
-  padding:8px 12px;
-  border-radius:20px;
-  cursor:pointer;
 }
+
+.search-area:focus-within{
+  border-color:var(--rose);
+  box-shadow:0 0 0 2px #a94d7015;
+}
+
+.search-icon{
+  padding:0 12px;
+  color:#777;
+  font-size:19px;
+}
+
+.search-area input{
+  flex:1;
+  width:100%;
+  height:100%;
+  border:0;
+  outline:none;
+  font-size:14px;
+  color:var(--ink);
+  min-width:0;
+}
+
+.search-area input::placeholder{color:#999}
+
+.search-clear{
+  border:0;
+  background:white;
+  padding:10px 13px;
+  color:#777;
+  cursor:pointer;
+  display:none;
+}
+
+.search-clear.show{display:block}
+
+.language-switch{
+  display:flex;
+  gap:5px;
+  flex-shrink:0;
+}
+
+.language-switch button{
+  border:1px solid var(--border);
+  background:white;
+  padding:8px 11px;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:12px;
+  color:#555;
+}
+
+.language-switch button.active{
+  background:var(--rose);
+  color:white;
+  border-color:var(--rose);
+}
+
+/* CATEGORY NAVIGATION */
+
+.category-nav{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+}
+
+.category-nav-inner{
+  max-width:1450px;
+  margin:auto;
+  padding:0 4%;
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+.category-nav-inner::-webkit-scrollbar{display:none}
+
+.category-tab{
+  background:transparent;
+  border:0;
+  border-bottom:3px solid transparent;
+  padding:14px 16px 12px;
+  white-space:nowrap;
+  cursor:pointer;
+  color:#555;
+  font-size:13px;
+  font-weight:600;
+}
+
+.category-tab:hover,
+.category-tab.active{
+  color:var(--rose);
+  border-bottom-color:var(--rose);
+}
+
+/* MAIN BANNER */
 
 .hero{
-  padding:54px 7%;
-  background:linear-gradient(115deg,#f9e2ec,#f1eafa);
-  text-align:center;
+  background:#f4e9ed;
+  padding:35px 5%;
 }
 
-.hero small{
+.hero-inner{
+  max-width:1350px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.hero-label{
+  color:var(--rose);
+  font-size:11px;
+  font-weight:bold;
   letter-spacing:2px;
   text-transform:uppercase;
-  color:#8c4968;
-  font-weight:bold;
 }
 
-h1{
-  font-size:clamp(34px,6vw,58px);
-  margin:12px 0;
+.hero h1{
+  font-size:clamp(27px,4vw,42px);
+  margin:9px 0;
+  line-height:1.15;
+  color:#30252a;
 }
 
 .hero p{
-  font-size:17px;
+  color:#685960;
+  font-size:14px;
   line-height:1.6;
-  max-width:650px;
-  margin:0 auto 22px;
+  margin:0;
+  max-width:570px;
 }
 
-.cta{
+.hero-button{
   display:inline-block;
+  flex-shrink:0;
   background:var(--rose);
   color:white;
   text-decoration:none;
-  padding:13px 22px;
-  border-radius:28px;
+  padding:13px 20px;
+  border-radius:5px;
+  font-size:13px;
   font-weight:bold;
 }
 
+.hero-button:hover{background:var(--rose-dark)}
+
+/* MAIN CONTENT */
+
 main{
-  max-width:1100px;
+  max-width:1450px;
   margin:auto;
-  padding:38px 5%;
+  padding:28px 4% 55px;
 }
 
-.intro{
-  text-align:center;
-  margin-bottom:26px;
-}
-
-.intro h2{
-  font-size:30px;
-  margin:0 0 8px;
-}
-
-/* CATEGORY CARDS */
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-  gap:16px;
-}
-
-.category{
+.collection-heading{
   display:flex;
-  flex-direction:column;
-  justify-content:center;
-  text-align:center;
-  text-decoration:none;
-  color:var(--ink);
-  background:white;
-  border:1px solid #f0dce5;
-  border-radius:18px;
-  padding:24px 18px;
-  min-height:155px;
-  box-shadow:0 8px 24px #60364a0b;
-  transition:transform .2s,box-shadow .2s;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
 }
 
-.category:hover{
-  transform:translateY(-4px);
-  box-shadow:0 10px 26px #60364a18;
-}
-
-.symbol{
-  font-size:34px;
-  margin-bottom:10px;
-}
-
-.category h3{
-  margin:0 0 7px;
-  font-size:20px;
-}
-
-.category p{
+.collection-heading h2{
+  font-size:22px;
   margin:0;
-  color:#725e6a;
-  font-size:14px;
-  line-height:1.45;
 }
 
-.note{
-  margin:30px 0;
-  background:#fff;
-  border-radius:16px;
-  padding:20px;
-  text-align:center;
-  border:1px dashed #d7a9bd;
+.collection-heading p{
+  color:var(--muted);
+  font-size:12px;
+  margin:5px 0 0;
 }
 
-/* CATEGORY PRODUCT SECTIONS */
+.result-count{
+  font-size:12px;
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+/* CATEGORY SECTIONS */
 
 .product-section{
-  margin:38px 0;
-  scroll-margin-top:95px;
+  margin:30px 0 42px;
+  scroll-margin-top:125px;
 }
 
-.product-section[hidden]{
-  display:none !important;
-}
+.product-section[hidden]{display:none!important}
 
 .section-heading{
-  font-size:25px;
-  margin:0 0 18px;
-  padding-bottom:10px;
-  border-bottom:2px solid #f0dce5;
-  color:var(--ink);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  padding-bottom:12px;
+  margin-bottom:17px;
 }
+
+.section-heading h2{
+  font-size:20px;
+  margin:0;
+  font-weight:700;
+}
+
+.section-heading span{
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* PRODUCT GRID */
 
 .product-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:18px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
 }
 
 .mz-product{
-  border:1px solid #eee;
-  border-radius:12px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:5px;
   overflow:hidden;
-  background:white;
-  color:#222;
-  text-align:left;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  transition:box-shadow .2s,border-color .2s;
 }
 
+.mz-product:hover{
+  border-color:#d6c2ca;
+  box-shadow:0 5px 18px #0000000c;
+}
+
+/* PRODUCT IMAGE GALLERY */
+
 .mz-gallery{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/5;
+  background:#f5f3f3;
+  overflow:hidden;
   display:flex;
-  overflow-x:auto;
   scroll-snap-type:x mandatory;
-  scrollbar-width:thin;
-  background:#f7f7f7;
+  overflow-x:auto;
+  scrollbar-width:none;
   -webkit-overflow-scrolling:touch;
 }
 
+.mz-gallery::-webkit-scrollbar{display:none}
+
 .mz-gallery img{
-  flex:0 0 100%;
   width:100%;
-  height:260px;
+  height:100%;
+  flex:0 0 100%;
   object-fit:cover;
-  display:block;
   scroll-snap-align:start;
+  display:block;
 }
 
 .mz-gallery-count{
-  font-size:11px;
-  color:#956078;
-  text-align:center;
-  padding:5px;
-  background:#fff7fa;
+  position:absolute;
+  right:9px;
+  bottom:9px;
+  background:#222c;
+  color:white;
+  padding:5px 9px;
+  font-size:10px;
+  border-radius:20px;
+  pointer-events:none;
 }
 
-.mz-product-info{padding:13px}
+.mz-no-image{
+  aspect-ratio:4/5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#f4f0f1;
+  color:#aaa;
+  font-size:13px;
+}
 
-.mz-product-info h3{
-  margin:0 0 8px;
-  font-size:17px;
+/* PRODUCT DETAILS */
+
+.mz-product-info{
+  padding:13px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
 }
 
 .mz-product-category{
-  color:#956078;
-  font-size:12px;
+  color:var(--rose);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+
+.mz-product-info h3{
+  font-size:14px;
+  line-height:1.4;
+  font-weight:600;
+  margin:0 0 9px;
+  color:#252525;
+  min-height:39px;
+}
+
+.mz-price-row{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
   margin-bottom:8px;
 }
 
 .mz-product-price{
-  font-weight:bold;
-  font-size:17px;
+  font-size:18px;
+  font-weight:800;
+  color:#222;
 }
 
 .mz-product-mrp{
-  color:#888;
+  font-size:12px;
+  color:#999;
   text-decoration:line-through;
-  font-size:13px;
-  margin-left:7px;
 }
 
 .mz-product-details{
-  color:#666;
-  font-size:13px;
-  margin:8px 0;
-  line-height:1.5;
+  color:#777;
+  font-size:11px;
+  line-height:1.6;
+  margin:0 0 12px;
+  min-height:18px;
 }
 
 .mz-order-button{
   display:block;
-  background:#258b54;
+  margin-top:auto;
+  background:var(--green);
   color:white;
   text-align:center;
-  padding:10px;
-  border-radius:7px;
   text-decoration:none;
-  margin-top:12px;
+  padding:11px 8px;
+  border-radius:4px;
+  font-size:12px;
   font-weight:bold;
+  transition:background .2s;
 }
 
-.empty-category{
-  color:#725e6a;
+.mz-order-button:hover{background:#116c3c}
+
+/* LOADING AND EMPTY STATES */
+
+.status-message{
+  text-align:center;
   background:white;
-  padding:18px;
-  border-radius:12px;
+  padding:35px 15px;
+  border:1px solid var(--border);
+  border-radius:5px;
+  color:#777;
+  font-size:14px;
+  margin:20px 0;
 }
+
+.no-results{
+  display:none;
+  text-align:center;
+  padding:50px 15px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:5px;
+  margin-top:20px;
+}
+
+.no-results h3{
+  margin:0 0 8px;
+  font-size:18px;
+}
+
+.no-results p{
+  color:#777;
+  font-size:13px;
+}
+
+/* FOOTER */
 
 footer{
-  background:#302431;
-  color:#fff;
+  background:#242124;
+  color:#eee;
   text-align:center;
-  padding:28px 6%;
-  line-height:1.8;
+  padding:30px 6%;
+  line-height:1.9;
+  font-size:13px;
 }
 
-footer a{color:#ffd9e9}
+footer a{
+  color:#f2b8cd;
+  text-decoration:none;
+}
 
-@media(max-width:520px){
-  header{padding:14px 5%}
-  .logo{font-size:19px}
-  .hero{padding:42px 6%}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .category{padding:18px 10px}
-  .category h3{font-size:17px}
+/* RESPONSIVE */
+
+@media(max-width:950px){
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .header-inner{gap:15px}
+}
+
+@media(max-width:650px){
+  .header-inner{
+    padding:11px 4%;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  .logo{font-size:20px}
+
+  .language-switch{margin-left:auto}
+
+  .search-area{
+    order:3;
+    flex-basis:100%;
+    max-width:none;
+  }
+
+  .category-nav-inner{padding:0 3%}
+
+  .category-tab{padding:12px 12px 10px}
+
+  .hero{padding:27px 5%}
+
+  .hero-inner{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .hero h1{font-size:30px}
+
+  main{padding:23px 3% 40px}
+
+  .product-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+
+  .mz-product-info{padding:10px}
+
+  .mz-product-info h3{
+    font-size:13px;
+    min-height:36px;
+  }
+
+  .mz-product-price{font-size:16px}
+
+  .mz-product-details{font-size:10px}
+
+  .mz-order-button{
+    font-size:11px;
+    padding:10px 5px;
+  }
+
+  .section-heading h2{font-size:18px}
+
+  .collection-heading h2{font-size:19px}
+}
+
+@media(max-width:360px){
+  .product-grid{gap:7px}
+  .mz-product-info{padding:8px}
+  .language-switch button{padding:7px 8px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">M&<span>Z</span> WOMEN'S WEAR</div>
-  <div class="lang">
-    <button onclick="setLang('en')">English</button>
-    <button onclick="setLang('gu')">ગુજરાતી</button>
+<!-- HEADER -->
+
+<header class="top-header">
+  <div class="header-inner">
+
+    <a class="logo" href="#">
+      M&<span>Z</span> WOMEN'S WEAR
+    </a>
+
+    <div class="search-area">
+      <span class="search-icon">⌕</span>
+      <input
+        type="search"
+        id="product-search"
+        placeholder="Search products, categories..."
+        aria-label="Search products"
+        autocomplete="off"
+      >
+      <button class="search-clear" id="clear-search" aria-label="Clear search">✕</button>
+    </div>
+
+    <div class="language-switch">
+      <button class="active" id="lang-en" onclick="setLang('en')">EN</button>
+      <button id="lang-gu" onclick="setLang('gu')">ગુજરાતી</button>
+    </div>
+
   </div>
 </header>
 
+<!-- CATEGORY NAVIGATION -->
+
+<nav class="category-nav">
+  <div class="category-nav-inner" id="category-nav">
+    <button class="category-tab active" data-category="all" onclick="selectCategory('all')" id="tab-all">All Products</button>
+    <button class="category-tab" data-category="nightwear" onclick="selectCategory('nightwear')" id="tab-nightwear">Nightwear</button>
+    <button class="category-tab" data-category="coord" onclick="selectCategory('coord')" id="tab-coord">Co-ord Sets</button>
+    <button class="category-tab" data-category="shorts" onclick="selectCategory('shorts')" id="tab-shorts">Shorts Sets</button>
+    <button class="category-tab" data-category="bras" onclick="selectCategory('bras')" id="tab-bras">Bras</button>
+    <button class="category-tab" data-category="panties" onclick="selectCategory('panties')" id="tab-panties">Panties</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+
 <section class="hero">
-  <small id="eyebrow">EVERYDAY STYLE • COMFORT • CONFIDENCE</small>
-  <h1 id="headline">Your Style, Your Comfort</h1>
-  <p id="subline">Explore everyday essentials and feel-good styles — from nightwear and co-ord sets to shorts sets and innerwear.</p>
-  <a class="cta" href="https://wa.me/919727720735?text=Hello%20M%26Z%20Women%27s%20Wear%2C%20I%20would%20like%20to%20enquire%20about%20your%20collection." id="shop">Buy on WhatsApp</a>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-label" id="hero-label">M&Z WOMEN'S WEAR • NADIAD</div>
+      <h1 id="hero-title">Style Made for Everyday Comfort.</h1>
+      <p id="hero-description">
+        Discover comfortable everyday essentials, beautiful nightwear and matching sets. Find your favourites at M&Z.
+      </p>
+    </div>
+
+    <a
+      class="hero-button"
+      id="hero-button"
+      href="https://wa.me/919727720735?text=Hello%20M%26Z%20Women%27s%20Wear%2C%20I%20would%20like%20to%20know%20about%20your%20collection."
+      target="_blank"
+      rel="noopener"
+    >
+      Shop on WhatsApp →
+    </a>
+  </div>
 </section>
+
+<!-- PRODUCTS -->
 
 <main>
 
-  <div class="intro">
-    <h2 id="collection">Explore Our Collection</h2>
-    <p id="choose">Find your everyday favourites</p>
+  <div class="collection-heading">
+    <div>
+      <h2 id="collection-title">Our Collection</h2>
+      <p id="collection-subtitle">Explore our latest styles and everyday essentials.</p>
+    </div>
+
+    <span class="result-count" id="result-count"></span>
   </div>
 
-  <!-- CLICKABLE CATEGORY CARDS -->
-
-  <div class="grid">
-
-    <a class="category" href="#section-nightwear">
-      <div class="symbol">🌙</div>
-      <h3 id="cat-nightwear">Nightwear</h3>
-      <p id="night">Soft comfort for relaxing nights</p>
-    </a>
-
-    <a class="category" href="#section-coord">
-      <div class="symbol">✨</div>
-      <h3 id="cat-coord">Co-ord Sets</h3>
-      <p id="coord">Easy matching looks for every day</p>
-    </a>
-
-    <a class="category" href="#section-shorts">
-      <div class="symbol">☀️</div>
-      <h3 id="cat-shorts">Shorts Sets</h3>
-      <p id="shorts">Comfortable sets for laid-back days</p>
-    </a>
-
-    <a class="category" href="#section-bras">
-      <div class="symbol">💗</div>
-      <h3 id="cat-bras">Bras</h3>
-      <p id="bras">Everyday innerwear essentials</p>
-    </a>
-
-    <a class="category" href="#section-panties">
-      <div class="symbol">🌸</div>
-      <h3 id="cat-panties">Panties</h3>
-      <p id="panties">Comfort-first everyday essentials</p>
-    </a>
-
+  <div id="loading-message" class="status-message">
+    Loading our collection...
   </div>
 
-  <div class="note">
-    <strong id="products">Browse our products</strong>
-    <br>
-    <span id="details">Message us on WhatsApp for current availability.</span>
+  <div id="product-sections"></div>
+
+  <div class="no-results" id="no-results">
+    <h3 id="no-results-title">No products found</h3>
+    <p id="no-results-description">Try another search or browse a different category.</p>
   </div>
-
-  <!-- PRODUCTS WILL BE DISPLAYED CATEGORY WISE -->
-
-  <section class="product-section" id="section-nightwear" hidden>
-    <h2 class="section-heading" id="heading-nightwear">🌙 Nightwear</h2>
-    <div class="product-grid" id="products-nightwear"></div>
-  </section>
-
-  <section class="product-section" id="section-coord" hidden>
-    <h2 class="section-heading" id="heading-coord">✨ Co-ord Sets</h2>
-    <div class="product-grid" id="products-coord"></div>
-  </section>
-
-  <section class="product-section" id="section-shorts" hidden>
-    <h2 class="section-heading" id="heading-shorts">☀️ Shorts Sets</h2>
-    <div class="product-grid" id="products-shorts"></div>
-  </section>
-
-  <section class="product-section" id="section-bras" hidden>
-    <h2 class="section-heading" id="heading-bras">💗 Bras</h2>
-    <div class="product-grid" id="products-bras"></div>
-  </section>
-
-  <section class="product-section" id="section-panties" hidden>
-    <h2 class="section-heading" id="heading-panties">🌸 Panties</h2>
-    <div class="product-grid" id="products-panties"></div>
-  </section>
-
-  <section class="product-section" id="section-other" hidden>
-    <h2 class="section-heading" id="heading-other">🛍️ Other Products</h2>
-    <div class="product-grid" id="products-other"></div>
-  </section>
-
-  <p id="loading-message">Loading our collection...</p>
 
 </main>
+
+<!-- FOOTER -->
 
 <footer>
   <strong>M&Z Women's Wear</strong><br>
   First Floor, Shop No. 2, Om Arcade, Above Lucky Hair Art,<br>
   Opp. Prisha Watch, I. G. Marg, Nadiad<br>
-  WhatsApp: <a href="https://wa.me/919727720735">9727720735</a>
+  WhatsApp:
+  <a href="https://wa.me/919727720735">9727720735</a>
+  <br>
+  <span style="color:#aaa;font-size:11px">© M&Z Women's Wear. All rights reserved.</span>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+
+/* =====================================
+   SUPABASE CONNECTION
+===================================== */
+
 const MZ_SUPABASE_URL = "https://apohhgoopkizrvrzzymv.supabase.co";
 const MZ_SUPABASE_KEY = "sb_publishable_SRMZ4puH9mRgWIoVwc0vhg_aPQPrp6i";
 const MZ_WHATSAPP = "919727720735";
@@ -412,8 +672,98 @@ const mzSupabase = window.supabase.createClient(
   MZ_SUPABASE_KEY
 );
 
-function mzSafe(value) {
-  return String(value ?? "").replace(/[&<>"']/g, function(char) {
+/* =====================================
+   CATEGORY SETTINGS
+===================================== */
+
+const categoryConfig = {
+  nightwear:{
+    en:"Nightwear",
+    gu:"નાઇટવેર",
+    icon:"🌙"
+  },
+  coord:{
+    en:"Co-ord Sets",
+    gu:"કો-ઓર્ડ સેટ",
+    icon:"✨"
+  },
+  shorts:{
+    en:"Shorts Sets",
+    gu:"શોર્ટ્સ સેટ",
+    icon:"☀️"
+  },
+  bras:{
+    en:"Bras",
+    gu:"બ્રા",
+    icon:"💗"
+  },
+  panties:{
+    en:"Panties",
+    gu:"પેન્ટીઝ",
+    icon:"🌸"
+  },
+  other:{
+    en:"Other Products",
+    gu:"અન્ય પ્રોડક્ટ્સ",
+    icon:"🛍️"
+  }
+};
+
+let allProducts = [];
+let activeCategory = "all";
+let currentLanguage = "en";
+
+/* =====================================
+   TRANSLATIONS
+===================================== */
+
+const translations = {
+  en:{
+    search:"Search products, categories...",
+    all:"All Products",
+    heroLabel:"M&Z WOMEN'S WEAR • NADIAD",
+    heroTitle:"Style Made for Everyday Comfort.",
+    heroDescription:"Discover comfortable everyday essentials, beautiful nightwear and matching sets. Find your favourites at M&Z.",
+    heroButton:"Shop on WhatsApp →",
+    collection:"Our Collection",
+    subtitle:"Explore our latest styles and everyday essentials.",
+    sizes:"Sizes",
+    colours:"Colours",
+    buy:"Buy on WhatsApp",
+    loading:"Loading our collection...",
+    noProducts:"New collection coming soon. Please check back!",
+    noResults:"No products found",
+    noResultsDescription:"Try another search or browse a different category.",
+    photos:"photos",
+    results:"products"
+  },
+  gu:{
+    search:"પ્રોડક્ટ્સ અથવા કેટેગરી શોધો...",
+    all:"બધા પ્રોડક્ટ્સ",
+    heroLabel:"M&Z WOMEN'S WEAR • નડિયાદ",
+    heroTitle:"દરરોજ માટે સ્ટાઇલ અને આરામ.",
+    heroDescription:"આરામદાયક વસ્ત્રો, સુંદર નાઇટવેર અને મેચિંગ સેટનું કલેક્શન જુઓ. તમારી પસંદગી M&Z પર શોધો.",
+    heroButton:"WhatsApp પર ખરીદી કરો →",
+    collection:"અમારું કલેક્શન",
+    subtitle:"અમારા નવા અને રોજિંદા ઉપયોગના પ્રોડક્ટ્સ જુઓ.",
+    sizes:"સાઇઝ",
+    colours:"કલર્સ",
+    buy:"WhatsApp પર ખરીદી કરો",
+    loading:"કલેક્શન લોડ થઈ રહ્યું છે...",
+    noProducts:"નવું કલેક્શન ટૂંક સમયમાં આવશે!",
+    noResults:"કોઈ પ્રોડક્ટ મળી નથી",
+    noResultsDescription:"બીજો શબ્દ શોધો અથવા બીજી કેટેગરી પસંદ કરો.",
+    photos:"ફોટા",
+    results:"પ્રોડક્ટ્સ"
+  }
+};
+
+/* =====================================
+   SAFE HTML
+===================================== */
+
+function mzSafe(value){
+  return String(value ?? "").replace(/[&<>"']/g,function(char){
     return {
       "&":"&amp;",
       "<":"&lt;",
@@ -424,37 +774,48 @@ function mzSafe(value) {
   });
 }
 
-function mzGetImages(product) {
-  if (Array.isArray(product.image_urls) && product.image_urls.length > 0) {
+/* =====================================
+   CATEGORY NORMALISATION
+===================================== */
+
+function mzCategoryKey(category){
+  const value = String(category || "")
+    .toLowerCase()
+    .replace(/[^a-z]/g,"");
+
+  if(value.includes("night")) return "nightwear";
+  if(value.includes("coord")) return "coord";
+  if(value.includes("short")) return "shorts";
+  if(value.includes("bra")) return "bras";
+  if(value.includes("pantie")) return "panties";
+
+  return "other";
+}
+
+/* =====================================
+   PRODUCT IMAGES
+===================================== */
+
+function mzGetImages(product){
+  if(Array.isArray(product.image_urls) && product.image_urls.length){
     return product.image_urls.filter(Boolean);
   }
 
-  if (product.image_url) {
+  if(product.image_url){
     return [product.image_url];
   }
 
   return [];
 }
 
-/* NORMALISE CATEGORY NAMES FROM ADMIN */
+/* =====================================
+   PRODUCT CARD
+===================================== */
 
-function mzCategoryKey(category) {
-  const value = String(category || "")
-    .toLowerCase()
-    .replace(/[^a-z]/g, "");
+function mzProductHTML(product){
 
-  if (value.includes("night")) return "nightwear";
-  if (value.includes("coord")) return "coord";
-  if (value.includes("short")) return "shorts";
-  if (value.includes("bra")) return "bras";
-  if (value.includes("pantie")) return "panties";
+  const t = translations[currentLanguage];
 
-  return "other";
-}
-
-/* CREATE EACH PRODUCT CARD */
-
-function mzProductHTML(product) {
   const sizes = Array.isArray(product.sizes)
     ? product.sizes.join(", ")
     : (product.sizes || "");
@@ -463,39 +824,37 @@ function mzProductHTML(product) {
     ? product.colors.join(", ")
     : (product.colors || "");
 
-  const details = [
-    sizes ? "Sizes: " + mzSafe(sizes) : "",
-    colors ? "Colours: " + mzSafe(colors) : "",
-    product.description ? mzSafe(product.description) : ""
-  ].filter(Boolean).join(" · ");
-
   const images = mzGetImages(product);
 
   const gallery = images.length
     ? `
       <div class="mz-gallery">
-        ${images.map(function(url, index) {
+        ${images.map(function(url,index){
           return `
             <img
               src="${mzSafe(url)}"
-              alt="${mzSafe(product.name)} - Photo ${index + 1}"
+              alt="${mzSafe(product.name)} - ${index+1}"
               loading="lazy"
             >
           `;
         }).join("")}
-      </div>
 
-      ${images.length > 1
-        ? `<div class="mz-gallery-count">Swipe to see all ${images.length} photos →</div>`
-        : ""}
+        ${images.length > 1
+          ? `<span class="mz-gallery-count">${images.length} ${t.photos} · Swipe →</span>`
+          : ""}
+      </div>
     `
-    : "";
+    : `<div class="mz-no-image">Image coming soon</div>`;
 
   const mrp = product.mrp && Number(product.mrp) > Number(product.price)
     ? `<span class="mz-product-mrp">₹${mzSafe(product.mrp)}</span>`
     : "";
 
-  const productId = mzSafe(product.id);
+  const details = [
+    sizes ? `${t.sizes}: ${mzSafe(sizes)}` : "",
+    colors ? `${t.colours}: ${mzSafe(colors)}` : "",
+    product.description ? mzSafe(product.description) : ""
+  ].filter(Boolean).join(" · ");
 
   const productLink =
     window.location.origin +
@@ -506,29 +865,36 @@ function mzProductHTML(product) {
   const message = encodeURIComponent(
     "Hello M&Z! I am interested in " +
     product.name +
-    ".\nProduct link: " +
+    ". Product link: " +
     productLink
   );
 
+  const categoryKey = mzCategoryKey(product.category);
+
+  const categoryName = categoryConfig[categoryKey][currentLanguage];
+
   return `
-    <article class="mz-product" id="product-${productId}">
+    <article class="mz-product" id="product-${mzSafe(product.id)}">
 
       ${gallery}
 
       <div class="mz-product-info">
 
         <div class="mz-product-category">
-          ${mzSafe(product.category)}
+          ${mzSafe(categoryName)}
         </div>
 
         <h3>${mzSafe(product.name)}</h3>
 
-        <div class="mz-product-price">
-          ₹${mzSafe(product.price)} ${mrp}
+        <div class="mz-price-row">
+          <span class="mz-product-price">
+            ₹${mzSafe(product.price)}
+          </span>
+          ${mrp}
         </div>
 
         <div class="mz-product-details">
-          ${details}
+          ${details || "&nbsp;"}
         </div>
 
         <a
@@ -537,7 +903,7 @@ function mzProductHTML(product) {
           target="_blank"
           rel="noopener"
         >
-          Buy on WhatsApp
+          ${t.buy}
         </a>
 
       </div>
@@ -545,195 +911,314 @@ function mzProductHTML(product) {
   `;
 }
 
-/* LOAD AND GROUP PRODUCTS */
+/* =====================================
+   CATEGORY NAVIGATION
+===================================== */
 
-async function loadMZProducts() {
-  const loadingMessage = document.getElementById("loading-message");
+function selectCategory(category){
 
-  const categoryElements = {
-    nightwear: {
-      section: "section-nightwear",
-      grid: "products-nightwear"
-    },
-    coord: {
-      section: "section-coord",
-      grid: "products-coord"
-    },
-    shorts: {
-      section: "section-shorts",
-      grid: "products-shorts"
-    },
-    bras: {
-      section: "section-bras",
-      grid: "products-bras"
-    },
-    panties: {
-      section: "section-panties",
-      grid: "products-panties"
-    },
-    other: {
-      section: "section-other",
-      grid: "products-other"
-    }
-  };
+  activeCategory = category;
 
-  const { data: products, error } = await mzSupabase
-    .from("products")
-    .select("id, name, category, price, mrp, sizes, colors, description, image_url, image_urls")
-    .order("created_at", { ascending: false });
+  document.querySelectorAll(".category-tab").forEach(function(button){
+    button.classList.toggle(
+      "active",
+      button.dataset.category === category
+    );
+  });
 
-  if (error) {
-    console.error("M&Z product loading error:", error);
-    loadingMessage.textContent =
-      "Products could not be loaded. Please try again later.";
-    return;
+  renderProducts();
+
+  if(category !== "all"){
+    document.getElementById("product-sections").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
   }
+}
 
-  if (!products || products.length === 0) {
-    loadingMessage.textContent =
-      "New collection coming soon. Please check back!";
-    return;
-  }
+/* =====================================
+   SEARCH AND FILTER
+===================================== */
+
+function getFilteredProducts(){
+
+  const search = document
+    .getElementById("product-search")
+    .value
+    .trim()
+    .toLowerCase();
+
+  return allProducts.filter(function(product){
+
+    const category = mzCategoryKey(product.category);
+
+    const matchesCategory =
+      activeCategory === "all" ||
+      category === activeCategory;
+
+    const searchText = [
+      product.name,
+      product.category,
+      product.description,
+      Array.isArray(product.sizes) ? product.sizes.join(" ") : product.sizes,
+      Array.isArray(product.colors) ? product.colors.join(" ") : product.colors
+    ].join(" ").toLowerCase();
+
+    const matchesSearch =
+      !search || searchText.includes(search);
+
+    return matchesCategory && matchesSearch;
+  });
+}
+
+/* =====================================
+   RENDER CATEGORY SECTIONS
+===================================== */
+
+function renderProducts(){
+
+  const t = translations[currentLanguage];
+
+  const container = document.getElementById("product-sections");
+  const noResults = document.getElementById("no-results");
+  const count = document.getElementById("result-count");
+
+  const filtered = getFilteredProducts();
 
   const grouped = {
-    nightwear: [],
-    coord: [],
-    shorts: [],
-    bras: [],
-    panties: [],
-    other: []
+    nightwear:[],
+    coord:[],
+    shorts:[],
+    bras:[],
+    panties:[],
+    other:[]
   };
 
-  /* PUT EACH PRODUCT INTO ITS CATEGORY */
-
-  products.forEach(function(product) {
-    const category = mzCategoryKey(product.category);
-    grouped[category].push(product);
+  filtered.forEach(function(product){
+    const key = mzCategoryKey(product.category);
+    grouped[key].push(product);
   });
 
-  /* DISPLAY EACH CATEGORY SEPARATELY */
+  let html = "";
 
-  Object.keys(categoryElements).forEach(function(category) {
-    const section = document.getElementById(
-      categoryElements[category].section
-    );
+  Object.keys(categoryConfig).forEach(function(key){
 
-    const grid = document.getElementById(
-      categoryElements[category].grid
-    );
+    const items = grouped[key];
 
-    if (grouped[category].length > 0) {
-      section.hidden = false;
+    if(items.length === 0) return;
 
-      grid.innerHTML = grouped[category]
-        .map(mzProductHTML)
-        .join("");
-    } else {
-      section.hidden = true;
+    const categoryTitle = categoryConfig[key];
+
+    html += `
+      <section class="product-section" id="section-${key}">
+
+        <div class="section-heading">
+          <h2>
+            ${categoryTitle.icon}
+            ${mzSafe(categoryTitle[currentLanguage])}
+          </h2>
+
+          <span>${items.length} ${t.results}</span>
+        </div>
+
+        <div class="product-grid">
+          ${items.map(mzProductHTML).join("")}
+        </div>
+
+      </section>
+    `;
+  });
+
+  container.innerHTML = html;
+
+  count.textContent = filtered.length + " " + t.results;
+
+  noResults.style.display =
+    filtered.length === 0 ? "block" : "none";
+
+  document.getElementById("no-results-title").textContent =
+    t.noResults;
+
+  document.getElementById("no-results-description").textContent =
+    t.noResultsDescription;
+
+  updateCategoryTabs();
+}
+
+/* =====================================
+   SHOW ONLY AVAILABLE CATEGORY TABS
+===================================== */
+
+function updateCategoryTabs(){
+
+  const available = new Set(
+    allProducts.map(function(product){
+      return mzCategoryKey(product.category);
+    })
+  );
+
+  document.querySelectorAll(".category-tab").forEach(function(button){
+
+    const category = button.dataset.category;
+
+    if(category === "all"){
+      button.style.display = "block";
+    }else{
+      button.style.display =
+        available.has(category) ? "block" : "none";
     }
   });
+}
 
-  loadingMessage.style.display = "none";
+/* =====================================
+   LOAD PRODUCTS FROM SUPABASE
+===================================== */
 
-  /* OPEN DIRECT PRODUCT LINK IF CUSTOMER SHARES ONE */
+async function loadMZProducts(){
 
-  if (window.location.hash.startsWith("#product-")) {
+  const loading = document.getElementById("loading-message");
+
+  const {data,error} = await mzSupabase
+    .from("products")
+    .select("id, name, category, price, mrp, sizes, colors, description, image_url, image_urls")
+    .order("created_at",{ascending:false});
+
+  if(error){
+
+    console.error("M&Z product loading error:",error);
+
+    loading.textContent =
+      "Products could not be loaded. Please try again later.";
+
+    return;
+  }
+
+  allProducts = data || [];
+
+  loading.style.display = "none";
+
+  if(allProducts.length === 0){
+
+    loading.style.display = "block";
+    loading.textContent =
+      translations[currentLanguage].noProducts;
+
+    return;
+  }
+
+  renderProducts();
+
+  /* OPEN A SHARED PRODUCT LINK */
+
+  if(window.location.hash.startsWith("#product-")){
+
     const targetId = decodeURIComponent(
       window.location.hash.substring(1)
     );
 
-    setTimeout(function() {
+    setTimeout(function(){
+
       const target = document.getElementById(targetId);
 
-      if (target) {
+      if(target){
         target.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
+          behavior:"smooth",
+          block:"center"
         });
       }
-    }, 300);
+
+    },400);
   }
 }
 
-loadMZProducts();
-</script>
+/* =====================================
+   SEARCH EVENTS
+===================================== */
 
-<script>
-const copy = {
-  en: {
-    eyebrow:"EVERYDAY STYLE • COMFORT • CONFIDENCE",
-    headline:"Your Style, Your Comfort",
-    subline:"Explore everyday essentials and feel-good styles — from nightwear and co-ord sets to shorts sets and innerwear.",
-    shop:"Buy on WhatsApp",
-    collection:"Explore Our Collection",
-    choose:"Find your everyday favourites",
+const searchInput = document.getElementById("product-search");
+const clearSearch = document.getElementById("clear-search");
 
-    night:"Soft comfort for relaxing nights",
-    coord:"Easy matching looks for every day",
-    shorts:"Comfortable sets for laid-back days",
-    bras:"Everyday innerwear essentials",
-    panties:"Comfort-first everyday essentials",
+searchInput.addEventListener("input",function(){
 
-    products:"Browse our products",
-    details:"Message us on WhatsApp for current availability.",
+  clearSearch.classList.toggle(
+    "show",
+    searchInput.value.length > 0
+  );
 
-    "cat-nightwear":"Nightwear",
-    "cat-coord":"Co-ord Sets",
-    "cat-shorts":"Shorts Sets",
-    "cat-bras":"Bras",
-    "cat-panties":"Panties",
+  renderProducts();
+});
 
-    "heading-nightwear":"🌙 Nightwear",
-    "heading-coord":"✨ Co-ord Sets",
-    "heading-shorts":"☀️ Shorts Sets",
-    "heading-bras":"💗 Bras",
-    "heading-panties":"🌸 Panties",
-    "heading-other":"🛍️ Other Products"
-  },
+clearSearch.addEventListener("click",function(){
 
-  gu: {
-    eyebrow:"રોજિંદી સ્ટાઇલ • આરામ • આત્મવિશ્વાસ",
-    headline:"તમારી સ્ટાઇલ, તમારો આરામ",
-    subline:"નાઇટવેર, કો-ઓર્ડ સેટ, શોર્ટ્સ સેટ અને ઇનરવેરની સુંદર પસંદગી જુઓ.",
-    shop:"WhatsApp પર ખરીદી કરો",
-    collection:"અમારું કલેક્શન જુઓ",
-    choose:"તમારી પસંદગીના રોજિંદા વસ્ત્રો",
+  searchInput.value = "";
 
-    night:"આરામદાયક રાતો માટે સોફ્ટ નાઇટવેર",
-    coord:"દરરોજ માટે મેચિંગ કો-ઓર્ડ સેટ",
-    shorts:"આરામદાયક શોર્ટ્સ સેટ",
-    bras:"રોજિંદા ઉપયોગ માટે બ્રા",
-    panties:"આરામદાયક પેન્ટીઝ",
+  clearSearch.classList.remove("show");
 
-    products:"અમારા પ્રોડક્ટ્સ જુઓ",
-    details:"હાલની ઉપલબ્ધતા માટે WhatsApp પર મેસેજ કરો.",
+  renderProducts();
 
-    "cat-nightwear":"નાઇટવેર",
-    "cat-coord":"કો-ઓર્ડ સેટ",
-    "cat-shorts":"શોર્ટ્સ સેટ",
-    "cat-bras":"બ્રા",
-    "cat-panties":"પેન્ટીઝ",
+  searchInput.focus();
+});
 
-    "heading-nightwear":"🌙 નાઇટવેર",
-    "heading-coord":"✨ કો-ઓર્ડ સેટ",
-    "heading-shorts":"☀️ શોર્ટ્સ સેટ",
-    "heading-bras":"💗 બ્રા",
-    "heading-panties":"🌸 પેન્ટીઝ",
-    "heading-other":"🛍️ અન્ય પ્રોડક્ટ્સ"
-  }
-};
+/* =====================================
+   LANGUAGE SWITCH
+===================================== */
 
-function setLang(language) {
-  for (const [id, value] of Object.entries(copy[language])) {
-    const element = document.getElementById(id);
+function setLang(language){
 
-    if (element) {
-      element.textContent = value;
-    }
-  }
+  currentLanguage = language;
+
+  const t = translations[language];
 
   document.documentElement.lang = language;
+
+  document.getElementById("lang-en").classList.toggle(
+    "active",language === "en"
+  );
+
+  document.getElementById("lang-gu").classList.toggle(
+    "active",language === "gu"
+  );
+
+  document.getElementById("product-search").placeholder = t.search;
+
+  document.getElementById("tab-all").textContent = t.all;
+
+  document.getElementById("hero-label").textContent = t.heroLabel;
+  document.getElementById("hero-title").textContent = t.heroTitle;
+  document.getElementById("hero-description").textContent = t.heroDescription;
+  document.getElementById("hero-button").textContent = t.heroButton;
+
+  document.getElementById("collection-title").textContent = t.collection;
+  document.getElementById("collection-subtitle").textContent = t.subtitle;
+
+  if(allProducts.length){
+    renderProducts();
+  }else{
+    document.getElementById("loading-message").textContent = t.loading;
+  }
+
+  const categoryKeys = [
+    "nightwear",
+    "coord",
+    "shorts",
+    "bras",
+    "panties"
+  ];
+
+  categoryKeys.forEach(function(key){
+
+    const tab = document.getElementById("tab-" + key);
+
+    if(tab){
+      tab.textContent = categoryConfig[key][language];
+    }
+  });
 }
+
+/* START WEBSITE */
+
+loadMZProducts();
+
 </script>
 
 </body>
