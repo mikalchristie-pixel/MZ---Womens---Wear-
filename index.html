@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M&Z Women's Wear | Nadiad</title>
-<meta name="description" content="Shop women's nightwear, co-ord sets, shorts sets, bras and panties at M&Z Women's Wear, Nadiad.">
+<meta name="description" content="Shop women's nightwear, co-ord sets, shorts sets, bras, panties, pants, T-shirts and kurtis at M&Z Women's Wear, Nadiad.">
 
 <style>
 :root{
@@ -21,7 +21,6 @@
 }
 
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
 
 body{
@@ -491,7 +490,6 @@ footer a{
   }
 
   .logo{font-size:20px}
-
   .language-switch{margin-left:auto}
 
   .search-area{
@@ -501,9 +499,7 @@ footer a{
   }
 
   .category-nav-inner{padding:0 3%}
-
   .category-tab{padding:12px 12px 10px}
-
   .hero{padding:27px 5%}
 
   .hero-inner{
@@ -512,7 +508,6 @@ footer a{
   }
 
   .hero h1{font-size:30px}
-
   main{padding:23px 3% 40px}
 
   .product-grid{
@@ -528,7 +523,6 @@ footer a{
   }
 
   .mz-product-price{font-size:16px}
-
   .mz-product-details{font-size:10px}
 
   .mz-order-button{
@@ -537,7 +531,6 @@ footer a{
   }
 
   .section-heading h2{font-size:18px}
-
   .collection-heading h2{font-size:19px}
 }
 
@@ -584,12 +577,31 @@ footer a{
 
 <nav class="category-nav">
   <div class="category-nav-inner" id="category-nav">
+
     <button class="category-tab active" data-category="all" onclick="selectCategory('all')" id="tab-all">All Products</button>
+
     <button class="category-tab" data-category="nightwear" onclick="selectCategory('nightwear')" id="tab-nightwear">Nightwear</button>
+
     <button class="category-tab" data-category="coord" onclick="selectCategory('coord')" id="tab-coord">Co-ord Sets</button>
+
     <button class="category-tab" data-category="shorts" onclick="selectCategory('shorts')" id="tab-shorts">Shorts Sets</button>
+
     <button class="category-tab" data-category="bras" onclick="selectCategory('bras')" id="tab-bras">Bras</button>
+
     <button class="category-tab" data-category="panties" onclick="selectCategory('panties')" id="tab-panties">Panties</button>
+
+    <button class="category-tab" data-category="pants" onclick="selectCategory('pants')" id="tab-pants">Pants</button>
+
+    <button class="category-tab" data-category="tshirt" onclick="selectCategory('tshirt')" id="tab-tshirt">T-shirt</button>
+
+    <button class="category-tab" data-category="kurti" onclick="selectCategory('kurti')" id="tab-kurti">Kurti</button>
+
+    <button class="category-tab" data-category="kurtipantduppataset" onclick="selectCategory('kurtipantduppataset')" id="tab-kurtipantduppataset">Kurti Pant Dupatta Set</button>
+
+    <button class="category-tab" data-category="leggins" onclick="selectCategory('leggins')" id="tab-leggins">Leggins</button>
+
+    <button class="category-tab" data-category="jeggins" onclick="selectCategory('jeggins')" id="tab-jeggins">Jeggins</button>
+
   </div>
 </nav>
 
@@ -597,9 +609,12 @@ footer a{
 
 <section class="hero">
   <div class="hero-inner">
+
     <div>
       <div class="hero-label" id="hero-label">M&Z WOMEN'S WEAR • NADIAD</div>
+
       <h1 id="hero-title">Style Made for Everyday Comfort.</h1>
+
       <p id="hero-description">
         Discover comfortable everyday essentials, beautiful nightwear and matching sets. Find your favourites at M&Z.
       </p>
@@ -614,6 +629,7 @@ footer a{
     >
       Shop on WhatsApp →
     </a>
+
   </div>
 </section>
 
@@ -677,37 +693,82 @@ const mzSupabase = window.supabase.createClient(
 ===================================== */
 
 const categoryConfig = {
+
   nightwear:{
     en:"Nightwear",
     gu:"નાઇટવેર",
     icon:"🌙"
   },
+
   coord:{
     en:"Co-ord Sets",
     gu:"કો-ઓર્ડ સેટ",
     icon:"✨"
   },
+
   shorts:{
     en:"Shorts Sets",
     gu:"શોર્ટ્સ સેટ",
     icon:"☀️"
   },
+
   bras:{
     en:"Bras",
     gu:"બ્રા",
     icon:"💗"
   },
+
   panties:{
     en:"Panties",
     gu:"પેન્ટીઝ",
     icon:"🌸"
   },
+
+  pants:{
+    en:"Pants",
+    gu:"પેન્ટ્સ",
+    icon:"👖"
+  },
+
+  tshirt:{
+    en:"T-shirt",
+    gu:"ટી-શર્ટ",
+    icon:"👕"
+  },
+
+  kurti:{
+    en:"Kurti",
+    gu:"કુર્તી",
+    icon:"🌺"
+  },
+
+  kurtipantduppataset:{
+    en:"Kurti Pant Dupatta Set",
+    gu:"કુર્તી પેન્ટ દુપટ્ટા સેટ",
+    icon:"👗"
+  },
+
+  leggins:{
+    en:"Leggins",
+    gu:"લેગિન્સ",
+    icon:"👖"
+  },
+
+  jeggins:{
+    en:"Jeggins",
+    gu:"જેગિન્સ",
+    icon:"👖"
+  },
+
   other:{
     en:"Other Products",
     gu:"અન્ય પ્રોડક્ટ્સ",
     icon:"🛍️"
   }
+
 };
+
+const categoryOrder = Object.keys(categoryConfig);
 
 let allProducts = [];
 let activeCategory = "all";
@@ -718,44 +779,61 @@ let currentLanguage = "en";
 ===================================== */
 
 const translations = {
+
   en:{
     search:"Search products, categories...",
     all:"All Products",
+
     heroLabel:"M&Z WOMEN'S WEAR • NADIAD",
     heroTitle:"Style Made for Everyday Comfort.",
     heroDescription:"Discover comfortable everyday essentials, beautiful nightwear and matching sets. Find your favourites at M&Z.",
     heroButton:"Shop on WhatsApp →",
+
     collection:"Our Collection",
     subtitle:"Explore our latest styles and everyday essentials.",
+
     sizes:"Sizes",
     colours:"Colours",
     buy:"Buy on WhatsApp",
+
     loading:"Loading our collection...",
     noProducts:"New collection coming soon. Please check back!",
+
     noResults:"No products found",
     noResultsDescription:"Try another search or browse a different category.",
+
     photos:"photos",
-    results:"products"
+    results:"products",
+    imageComing:"Image coming soon"
   },
+
   gu:{
     search:"પ્રોડક્ટ્સ અથવા કેટેગરી શોધો...",
     all:"બધા પ્રોડક્ટ્સ",
+
     heroLabel:"M&Z WOMEN'S WEAR • નડિયાદ",
     heroTitle:"દરરોજ માટે સ્ટાઇલ અને આરામ.",
     heroDescription:"આરામદાયક વસ્ત્રો, સુંદર નાઇટવેર અને મેચિંગ સેટનું કલેક્શન જુઓ. તમારી પસંદગી M&Z પર શોધો.",
     heroButton:"WhatsApp પર ખરીદી કરો →",
+
     collection:"અમારું કલેક્શન",
     subtitle:"અમારા નવા અને રોજિંદા ઉપયોગના પ્રોડક્ટ્સ જુઓ.",
+
     sizes:"સાઇઝ",
     colours:"કલર્સ",
     buy:"WhatsApp પર ખરીદી કરો",
+
     loading:"કલેક્શન લોડ થઈ રહ્યું છે...",
     noProducts:"નવું કલેક્શન ટૂંક સમયમાં આવશે!",
+
     noResults:"કોઈ પ્રોડક્ટ મળી નથી",
     noResultsDescription:"બીજો શબ્દ શોધો અથવા બીજી કેટેગરી પસંદ કરો.",
+
     photos:"ફોટા",
-    results:"પ્રોડક્ટ્સ"
+    results:"પ્રોડક્ટ્સ",
+    imageComing:"ફોટો ટૂંક સમયમાં આવશે"
   }
+
 };
 
 /* =====================================
@@ -763,7 +841,9 @@ const translations = {
 ===================================== */
 
 function mzSafe(value){
+
   return String(value ?? "").replace(/[&<>"']/g,function(char){
+
     return {
       "&":"&amp;",
       "<":"&lt;",
@@ -771,14 +851,20 @@ function mzSafe(value){
       '"':"&quot;",
       "'":"&#39;"
     }[char];
+
   });
+
 }
 
 /* =====================================
    CATEGORY NORMALISATION
+
+   Matches admin category names to
+   website category IDs.
 ===================================== */
 
 function mzCategoryKey(category){
+
   const value = String(category || "")
     .toLowerCase()
     .replace(/[^a-z]/g,"");
@@ -789,7 +875,21 @@ function mzCategoryKey(category){
   if(value.includes("bra")) return "bras";
   if(value.includes("pantie")) return "panties";
 
+  if(value === "pant" || value === "pants") return "pants";
+
+  if(value.includes("tshirt")) return "tshirt";
+
+  if(value === "kurti") return "kurti";
+
+  if(value.includes("kurtipantduppataset")) {
+    return "kurtipantduppataset";
+  }
+
+  if(value.includes("legg")) return "leggins";
+  if(value.includes("jegg")) return "jeggins";
+
   return "other";
+
 }
 
 /* =====================================
@@ -797,6 +897,7 @@ function mzCategoryKey(category){
 ===================================== */
 
 function mzGetImages(product){
+
   if(Array.isArray(product.image_urls) && product.image_urls.length){
     return product.image_urls.filter(Boolean);
   }
@@ -806,6 +907,7 @@ function mzGetImages(product){
   }
 
   return [];
+
 }
 
 /* =====================================
@@ -829,7 +931,9 @@ function mzProductHTML(product){
   const gallery = images.length
     ? `
       <div class="mz-gallery">
+
         ${images.map(function(url,index){
+
           return `
             <img
               src="${mzSafe(url)}"
@@ -837,23 +941,29 @@ function mzProductHTML(product){
               loading="lazy"
             >
           `;
+
         }).join("")}
 
         ${images.length > 1
           ? `<span class="mz-gallery-count">${images.length} ${t.photos} · Swipe →</span>`
           : ""}
+
       </div>
     `
-    : `<div class="mz-no-image">Image coming soon</div>`;
+    : `<div class="mz-no-image">${t.imageComing}</div>`;
 
   const mrp = product.mrp && Number(product.mrp) > Number(product.price)
     ? `<span class="mz-product-mrp">₹${mzSafe(product.mrp)}</span>`
     : "";
 
   const details = [
+
     sizes ? `${t.sizes}: ${mzSafe(sizes)}` : "",
+
     colors ? `${t.colours}: ${mzSafe(colors)}` : "",
+
     product.description ? mzSafe(product.description) : ""
+
   ].filter(Boolean).join(" · ");
 
   const productLink =
@@ -874,6 +984,7 @@ function mzProductHTML(product){
   const categoryName = categoryConfig[categoryKey][currentLanguage];
 
   return `
+
     <article class="mz-product" id="product-${mzSafe(product.id)}">
 
       ${gallery}
@@ -887,10 +998,13 @@ function mzProductHTML(product){
         <h3>${mzSafe(product.name)}</h3>
 
         <div class="mz-price-row">
+
           <span class="mz-product-price">
             ₹${mzSafe(product.price)}
           </span>
+
           ${mrp}
+
         </div>
 
         <div class="mz-product-details">
@@ -907,8 +1021,11 @@ function mzProductHTML(product){
         </a>
 
       </div>
+
     </article>
+
   `;
+
 }
 
 /* =====================================
@@ -920,20 +1037,25 @@ function selectCategory(category){
   activeCategory = category;
 
   document.querySelectorAll(".category-tab").forEach(function(button){
+
     button.classList.toggle(
       "active",
       button.dataset.category === category
     );
+
   });
 
   renderProducts();
 
   if(category !== "all"){
+
     document.getElementById("product-sections").scrollIntoView({
       behavior:"smooth",
       block:"start"
     });
+
   }
+
 }
 
 /* =====================================
@@ -957,18 +1079,28 @@ function getFilteredProducts(){
       category === activeCategory;
 
     const searchText = [
+
       product.name,
       product.category,
       product.description,
-      Array.isArray(product.sizes) ? product.sizes.join(" ") : product.sizes,
-      Array.isArray(product.colors) ? product.colors.join(" ") : product.colors
+
+      Array.isArray(product.sizes)
+        ? product.sizes.join(" ")
+        : product.sizes,
+
+      Array.isArray(product.colors)
+        ? product.colors.join(" ")
+        : product.colors
+
     ].join(" ").toLowerCase();
 
     const matchesSearch =
       !search || searchText.includes(search);
 
     return matchesCategory && matchesSearch;
+
   });
+
 }
 
 /* =====================================
@@ -985,40 +1117,43 @@ function renderProducts(){
 
   const filtered = getFilteredProducts();
 
-  const grouped = {
-    nightwear:[],
-    coord:[],
-    shorts:[],
-    bras:[],
-    panties:[],
-    other:[]
-  };
+  const grouped = {};
+
+  categoryOrder.forEach(function(key){
+    grouped[key] = [];
+  });
 
   filtered.forEach(function(product){
+
     const key = mzCategoryKey(product.category);
+
     grouped[key].push(product);
+
   });
 
   let html = "";
 
-  Object.keys(categoryConfig).forEach(function(key){
+  categoryOrder.forEach(function(key){
 
     const items = grouped[key];
 
-    if(items.length === 0) return;
+    if(!items || items.length === 0) return;
 
     const categoryTitle = categoryConfig[key];
 
     html += `
+
       <section class="product-section" id="section-${key}">
 
         <div class="section-heading">
+
           <h2>
             ${categoryTitle.icon}
             ${mzSafe(categoryTitle[currentLanguage])}
           </h2>
 
           <span>${items.length} ${t.results}</span>
+
         </div>
 
         <div class="product-grid">
@@ -1026,7 +1161,9 @@ function renderProducts(){
         </div>
 
       </section>
+
     `;
+
   });
 
   container.innerHTML = html;
@@ -1043,6 +1180,7 @@ function renderProducts(){
     t.noResultsDescription;
 
   updateCategoryTabs();
+
 }
 
 /* =====================================
@@ -1052,9 +1190,11 @@ function renderProducts(){
 function updateCategoryTabs(){
 
   const available = new Set(
+
     allProducts.map(function(product){
       return mzCategoryKey(product.category);
     })
+
   );
 
   document.querySelectorAll(".category-tab").forEach(function(button){
@@ -1062,12 +1202,18 @@ function updateCategoryTabs(){
     const category = button.dataset.category;
 
     if(category === "all"){
+
       button.style.display = "block";
+
     }else{
+
       button.style.display =
         available.has(category) ? "block" : "none";
+
     }
+
   });
+
 }
 
 /* =====================================
@@ -1091,6 +1237,7 @@ async function loadMZProducts(){
       "Products could not be loaded. Please try again later.";
 
     return;
+
   }
 
   allProducts = data || [];
@@ -1100,10 +1247,12 @@ async function loadMZProducts(){
   if(allProducts.length === 0){
 
     loading.style.display = "block";
+
     loading.textContent =
       translations[currentLanguage].noProducts;
 
     return;
+
   }
 
   renderProducts();
@@ -1121,14 +1270,18 @@ async function loadMZProducts(){
       const target = document.getElementById(targetId);
 
       if(target){
+
         target.scrollIntoView({
           behavior:"smooth",
           block:"center"
         });
+
       }
 
     },400);
+
   }
+
 }
 
 /* =====================================
@@ -1146,6 +1299,7 @@ searchInput.addEventListener("input",function(){
   );
 
   renderProducts();
+
 });
 
 clearSearch.addEventListener("click",function(){
@@ -1157,6 +1311,7 @@ clearSearch.addEventListener("click",function(){
   renderProducts();
 
   searchInput.focus();
+
 });
 
 /* =====================================
@@ -1191,31 +1346,31 @@ function setLang(language){
   document.getElementById("collection-title").textContent = t.collection;
   document.getElementById("collection-subtitle").textContent = t.subtitle;
 
-  if(allProducts.length){
-    renderProducts();
-  }else{
-    document.getElementById("loading-message").textContent = t.loading;
-  }
-
-  const categoryKeys = [
-    "nightwear",
-    "coord",
-    "shorts",
-    "bras",
-    "panties"
-  ];
-
-  categoryKeys.forEach(function(key){
+  categoryOrder.forEach(function(key){
 
     const tab = document.getElementById("tab-" + key);
 
     if(tab){
       tab.textContent = categoryConfig[key][language];
     }
+
   });
+
+  if(allProducts.length){
+
+    renderProducts();
+
+  }else{
+
+    document.getElementById("loading-message").textContent = t.loading;
+
+  }
+
 }
 
-/* START WEBSITE */
+/* =====================================
+   START WEBSITE
+===================================== */
 
 loadMZProducts();
 
