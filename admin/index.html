@@ -183,6 +183,28 @@ button:disabled{
   border:1px solid var(--line)
 }
 
+.category-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:16px
+}
+
+.category-item{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  background:#f7edf2;
+  padding:8px 10px;
+  border-radius:9px;
+  font-size:14px
+}
+
+.category-item button{
+  padding:5px 9px;
+  font-size:12px
+}
+
 @media(max-width:650px){
   .grid{grid-template-columns:1fr}
   .full{grid-column:auto}
@@ -258,6 +280,42 @@ button:disabled{
 
 <section id="dashboard" class="hidden">
 
+  <!-- CATEGORY MANAGER -->
+
+  <section class="card">
+
+    <h2>Manage Categories</h2>
+
+    <p class="muted">
+      Add or delete product categories whenever you want.
+    </p>
+
+    <form id="categoryForm" class="grid">
+
+      <div>
+        <label for="newCategory">New category name</label>
+        <input
+          id="newCategory"
+          maxlength="60"
+          placeholder="e.g. Swimming Wear"
+          required
+        >
+      </div>
+
+      <div style="display:flex;align-items:end">
+        <button type="submit" id="addCategoryBtn">
+          + Add Category
+        </button>
+      </div>
+
+    </form>
+
+    <div id="categoryList" class="category-list"></div>
+
+    <div id="categoryMessage" class="notice hidden"></div>
+
+  </section>
+
   <!-- ADD / EDIT PRODUCT -->
 
   <section class="card">
@@ -281,28 +339,9 @@ button:disabled{
         </div>
 
         <div>
-          <label for="category">Category</label>
-
-          <select id="category">
-            <option>Nightwear</option>
-            <option>Co-ord Set</option>
-            <option>Shorts Set</option>
-            <option>Bras</option>
-            <option>Panties</option>
-            <option>Pants</option>
-            <option>T-shirt</option>
-            <option>Kurti</option>
-            <option>Kurti Pant Dupatta Set</option>
-            <option>Leggins</option>
-            <option>Jeggins</option>
-
-            <!-- NEW CATEGORIES -->
-            <option>Pants &amp; Bottoms</option>
-            <option>Tops &amp; T-shirts</option>
-            <option>Camisoles</option>
-            <option>Cycling Shorts</option>
-
-            <option>Other</option>
+          <label for="category">Category *</label>
+          <select id="category" required>
+            <option value="">Loading categories...</option>
           </select>
         </div>
 
@@ -439,6 +478,7 @@ const msg = (id, text, type = "") => {
 const clear = id => show($(id), false);
 
 let products = [];
+let categories = [];
 
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -475,6 +515,228 @@ function formatList(value) {
   return value || "";
 
 }
+
+/* =====================================
+   CATEGORY MANAGER
+===================================== */
+
+async function loadCategories() {
+
+  clear("categoryMessage");
+
+  const { data, error } = await db
+    .from("categories")
+    .select("*")
+    .order("name", { ascending: true });
+
+  if (error) {
+
+    msg(
+      "categoryMessage",
+      "Could not load categories: " + error.message,
+      "error"
+    );
+
+    return false;
+  }
+
+  categories = data || [];
+
+  renderCategories();
+
+  updateCategoryDropdown();
+
+  return true;
+}
+
+function renderCategories() {
+
+  if (!categories.length) {
+
+    $("categoryList").innerHTML =
+      '<p class="muted">No categories yet. Add your first category.</p>';
+
+    return;
+  }
+
+  $("categoryList").innerHTML = categories.map(category => `
+
+    <div class="category-item">
+
+      <span>${esc(category.name)}</span>
+
+      <button
+        type="button"
+        class="danger"
+        data-category-delete="${esc(category.id)}"
+      >
+        Delete
+      </button>
+
+    </div>
+
+  `).join("");
+
+  $("categoryList")
+    .querySelectorAll("[data-category-delete]")
+    .forEach(button => {
+
+      button.onclick = () => {
+        deleteCategory(button.dataset.categoryDelete);
+      };
+
+    });
+
+}
+
+function updateCategoryDropdown(selected = "") {
+
+  const dropdown = $("category");
+
+  const currentValue = selected || dropdown.value;
+
+  dropdown.innerHTML = `
+    <option value="">Select category</option>
+
+    ${categories.map(category => `
+      <option value="${esc(category.name)}">
+        ${esc(category.name)}
+      </option>
+    `).join("")}
+  `;
+
+  /*
+    Keep an old product's category selectable
+    even if that category was deleted later.
+  */
+
+  if (
+    currentValue &&
+    !categories.some(category => category.name === currentValue)
+  ) {
+
+    const option = document.createElement("option");
+
+    option.value = currentValue;
+    option.textContent = currentValue;
+
+    dropdown.appendChild(option);
+
+  }
+
+  dropdown.value = currentValue;
+
+}
+
+async function addCategory() {
+
+  const name = $("newCategory").value.trim();
+
+  if (!name) {
+
+    msg(
+      "categoryMessage",
+      "Please enter a category name.",
+      "error"
+    );
+
+    return;
+  }
+
+  if (
+    categories.some(
+      category =>
+        category.name.toLowerCase() === name.toLowerCase()
+    )
+  ) {
+
+    msg(
+      "categoryMessage",
+      "This category already exists.",
+      "error"
+    );
+
+    return;
+  }
+
+  $("addCategoryBtn").disabled = true;
+  $("addCategoryBtn").textContent = "Adding...";
+
+  const { error } = await db
+    .from("categories")
+    .insert({ name });
+
+  $("addCategoryBtn").disabled = false;
+  $("addCategoryBtn").textContent = "+ Add Category";
+
+  if (error) {
+
+    msg(
+      "categoryMessage",
+      error.message,
+      "error"
+    );
+
+    return;
+  }
+
+  $("newCategory").value = "";
+
+  await loadCategories();
+
+  msg(
+    "categoryMessage",
+    "Category added successfully!",
+    "ok"
+  );
+
+}
+
+async function deleteCategory(id) {
+
+  const category = categories.find(item => item.id === id);
+
+  if (!category) return;
+
+  const confirmed = confirm(
+    `Delete category "${category.name}"?\n\nProducts already saved under this category will NOT be deleted.`
+  );
+
+  if (!confirmed) return;
+
+  const { error } = await db
+    .from("categories")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+
+    msg(
+      "categoryMessage",
+      error.message,
+      "error"
+    );
+
+    return;
+  }
+
+  await loadCategories();
+
+  msg(
+    "categoryMessage",
+    "Category deleted successfully!",
+    "ok"
+  );
+
+}
+
+$("categoryForm").onsubmit = async event => {
+
+  event.preventDefault();
+
+  await addCategory();
+
+};
 
 /* =====================================
    LOAD PRODUCTS
@@ -604,7 +866,19 @@ async function authView() {
   show($("topActions"), !!session);
 
   if (session) {
+
+    const categoriesLoaded = await loadCategories();
+
     await load();
+
+    if (!categoriesLoaded) {
+      msg(
+        "categoryMessage",
+        "Category setup needs attention. Check your Supabase categories table and permissions.",
+        "error"
+      );
+    }
+
   }
 
 }
@@ -667,7 +941,13 @@ $("logoutBtn").onclick = async () => {
 
 };
 
-$("refreshBtn").onclick = load;
+$("refreshBtn").onclick = async () => {
+
+  await loadCategories();
+
+  await load();
+
+};
 
 /* =====================================
    AUTH STATE CHANGES
@@ -721,6 +1001,8 @@ function reset() {
 
   $("previewGallery").innerHTML = "";
 
+  updateCategoryDropdown();
+
   clear("formMessage");
 
 }
@@ -741,7 +1023,7 @@ function edit(id) {
 
   $("name").value = product.name || "";
 
-  $("category").value = product.category || "Other";
+  updateCategoryDropdown(product.category || "");
 
   $("price").value = product.price ?? "";
 
