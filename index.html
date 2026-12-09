@@ -573,35 +573,14 @@ footer a{
   </div>
 </header>
 
-<!-- CATEGORY NAVIGATION -->
+<!-- DYNAMIC CATEGORY NAVIGATION -->
 
 <nav class="category-nav">
   <div class="category-nav-inner" id="category-nav">
-
-    <button class="category-tab active" data-category="all" onclick="selectCategory('all')" id="tab-all">All Products</button>
-
-    <button class="category-tab" data-category="nightwear" onclick="selectCategory('nightwear')" id="tab-nightwear">Nightwear</button>
-
-    <button class="category-tab" data-category="coord" onclick="selectCategory('coord')" id="tab-coord">Co-ord Sets</button>
-
-    <button class="category-tab" data-category="shorts" onclick="selectCategory('shorts')" id="tab-shorts">Shorts Sets</button>
-
-    <button class="category-tab" data-category="bras" onclick="selectCategory('bras')" id="tab-bras">Bras</button>
-
-    <button class="category-tab" data-category="panties" onclick="selectCategory('panties')" id="tab-panties">Panties</button>
-
-    <button class="category-tab" data-category="pants" onclick="selectCategory('pants')" id="tab-pants">Pants</button>
-
-    <button class="category-tab" data-category="tshirt" onclick="selectCategory('tshirt')" id="tab-tshirt">T-shirt</button>
-
-    <button class="category-tab" data-category="kurti" onclick="selectCategory('kurti')" id="tab-kurti">Kurti</button>
-
-    <button class="category-tab" data-category="kurtipantduppataset" onclick="selectCategory('kurtipantduppataset')" id="tab-kurtipantduppataset">Kurti Pant Dupatta Set</button>
-
-    <button class="category-tab" data-category="leggins" onclick="selectCategory('leggins')" id="tab-leggins">Leggins</button>
-
-    <button class="category-tab" data-category="jeggins" onclick="selectCategory('jeggins')" id="tab-jeggins">Jeggins</button>
-
+    <button class="category-tab active" data-category="all"
+      onclick="selectCategory('all')" id="tab-all">
+      All Products
+    </button>
   </div>
 </nav>
 
@@ -689,10 +668,11 @@ const mzSupabase = window.supabase.createClient(
 );
 
 /* =====================================
-   CATEGORY SETTINGS
+   CATEGORY TRANSLATIONS
+   New categories automatically appear.
 ===================================== */
 
-const categoryConfig = {
+const categoryTranslations = {
 
   nightwear:{
     en:"Nightwear",
@@ -700,13 +680,25 @@ const categoryConfig = {
     icon:"🌙"
   },
 
-  coord:{
+  coordset:{
+    en:"Co-ord Set",
+    gu:"કો-ઓર્ડ સેટ",
+    icon:"✨"
+  },
+
+  coordsets:{
     en:"Co-ord Sets",
     gu:"કો-ઓર્ડ સેટ",
     icon:"✨"
   },
 
-  shorts:{
+  shortsset:{
+    en:"Shorts Set",
+    gu:"શોર્ટ્સ સેટ",
+    icon:"☀️"
+  },
+
+  shortsets:{
     en:"Shorts Sets",
     gu:"શોર્ટ્સ સેટ",
     icon:"☀️"
@@ -736,6 +728,12 @@ const categoryConfig = {
     icon:"👕"
   },
 
+  tshirts:{
+    en:"T-shirts",
+    gu:"ટી-શર્ટ",
+    icon:"👕"
+  },
+
   kurti:{
     en:"Kurti",
     gu:"કુર્તી",
@@ -760,6 +758,30 @@ const categoryConfig = {
     icon:"👖"
   },
 
+  camisoles:{
+    en:"Camisoles",
+    gu:"કેમિસોલ્સ",
+    icon:"🌸"
+  },
+
+  cyclingshorts:{
+    en:"Cycling Shorts",
+    gu:"સાઇકલિંગ શોર્ટ્સ",
+    icon:"🩳"
+  },
+
+  pantsbottoms:{
+    en:"Pants & Bottoms",
+    gu:"પેન્ટ્સ અને બોટમ્સ",
+    icon:"👖"
+  },
+
+  topstshirts:{
+    en:"Tops & T-shirts",
+    gu:"ટોપ્સ અને ટી-શર્ટ",
+    icon:"👚"
+  },
+
   other:{
     en:"Other Products",
     gu:"અન્ય પ્રોડક્ટ્સ",
@@ -768,9 +790,8 @@ const categoryConfig = {
 
 };
 
-const categoryOrder = Object.keys(categoryConfig);
-
 let allProducts = [];
+let categories = [];
 let activeCategory = "all";
 let currentLanguage = "en";
 
@@ -857,38 +878,128 @@ function mzSafe(value){
 }
 
 /* =====================================
-   CATEGORY NORMALISATION
-
-   Matches admin category names to
-   website category IDs.
+   CATEGORY KEY
+   Converts category names to a
+   consistent comparison key.
 ===================================== */
 
 function mzCategoryKey(category){
 
-  const value = String(category || "")
+  return String(category || "")
     .toLowerCase()
-    .replace(/[^a-z]/g,"");
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]/g,"");
 
-  if(value.includes("night")) return "nightwear";
-  if(value.includes("coord")) return "coord";
-  if(value.includes("short")) return "shorts";
-  if(value.includes("bra")) return "bras";
-  if(value.includes("pantie")) return "panties";
+}
 
-  if(value === "pant" || value === "pants") return "pants";
+/* =====================================
+   CATEGORY DISPLAY NAME
+===================================== */
 
-  if(value.includes("tshirt")) return "tshirt";
+function mzCategoryName(category){
 
-  if(value === "kurti") return "kurti";
+  const key = mzCategoryKey(category);
+  const known = categoryTranslations[key];
 
-  if(value.includes("kurtipantduppataset")) {
-    return "kurtipantduppataset";
+  if(known){
+    return known[currentLanguage];
   }
 
-  if(value.includes("legg")) return "leggins";
-  if(value.includes("jegg")) return "jeggins";
+  // New categories show their actual admin name.
+  // Gujarati mode also shows the entered name
+  // until a Gujarati translation is added.
+  return category;
 
-  return "other";
+}
+
+/* =====================================
+   CATEGORY ICON
+===================================== */
+
+function mzCategoryIcon(category){
+
+  const key = mzCategoryKey(category);
+  const known = categoryTranslations[key];
+
+  return known ? known.icon : "🛍️";
+
+}
+
+/* =====================================
+   LOAD CATEGORIES FROM SUPABASE
+===================================== */
+
+async function loadMZCategories(){
+
+  const {data,error} = await mzSupabase
+    .from("categories")
+    .select("id,name")
+    .order("name",{ascending:true});
+
+  if(error){
+
+    console.error("M&Z category loading error:",error);
+
+    throw error;
+
+  }
+
+  categories = (data || [])
+    .filter(function(category){
+      return category.name && category.name.trim();
+    })
+    .map(function(category){
+
+      return {
+        id:category.id,
+        name:category.name.trim(),
+        key:mzCategoryKey(category.name)
+      };
+
+    });
+
+}
+
+/* =====================================
+   BUILD CATEGORY NAVIGATION
+===================================== */
+
+function renderCategoryTabs(){
+
+  const nav = document.getElementById("category-nav");
+  const t = translations[currentLanguage];
+
+  let html = `
+    <button
+      class="category-tab ${activeCategory === "all" ? "active" : ""}"
+      data-category="all"
+      onclick="selectCategory('all')"
+      id="tab-all"
+    >
+      ${mzSafe(t.all)}
+    </button>
+  `;
+
+  categories.forEach(function(category){
+
+    const key = category.key;
+
+    html += `
+      <button
+        class="category-tab ${activeCategory === key ? "active" : ""}"
+        data-category="${mzSafe(key)}"
+        onclick="selectCategory('${mzSafe(key)}')"
+      >
+        ${mzSafe(mzCategoryName(category.name))}
+      </button>
+    `;
+
+  });
+
+  nav.innerHTML = html;
+
+  updateCategoryTabs();
 
 }
 
@@ -979,9 +1090,7 @@ function mzProductHTML(product){
     productLink
   );
 
-  const categoryKey = mzCategoryKey(product.category);
-
-  const categoryName = categoryConfig[categoryKey][currentLanguage];
+  const categoryName = mzCategoryName(product.category || "");
 
   return `
 
@@ -1119,13 +1228,19 @@ function renderProducts(){
 
   const grouped = {};
 
-  categoryOrder.forEach(function(key){
-    grouped[key] = [];
+  categories.forEach(function(category){
+    grouped[category.key] = [];
   });
 
+  // Keep products in their actual category.
+  // Do not send unknown categories to Other.
   filtered.forEach(function(product){
 
     const key = mzCategoryKey(product.category);
+
+    if(!grouped[key]){
+      grouped[key] = [];
+    }
 
     grouped[key].push(product);
 
@@ -1133,23 +1248,62 @@ function renderProducts(){
 
   let html = "";
 
-  categoryOrder.forEach(function(key){
+  categories.forEach(function(category){
 
-    const items = grouped[key];
+    const key = category.key;
+    const items = grouped[key] || [];
 
-    if(!items || items.length === 0) return;
-
-    const categoryTitle = categoryConfig[key];
+    if(items.length === 0) return;
 
     html += `
 
-      <section class="product-section" id="section-${key}">
+      <section class="product-section" id="section-${mzSafe(key)}">
 
         <div class="section-heading">
 
           <h2>
-            ${categoryTitle.icon}
-            ${mzSafe(categoryTitle[currentLanguage])}
+            ${mzSafe(mzCategoryIcon(category.name))}
+            ${mzSafe(mzCategoryName(category.name))}
+          </h2>
+
+          <span>${items.length} ${t.results}</span>
+
+        </div>
+
+        <div class="product-grid">
+          ${items.map(mzProductHTML).join("")}
+        </div>
+
+      </section>
+
+    `;
+
+  });
+
+  // Show any product whose category is not currently
+  // present in the categories table in its own section.
+  const uncategorisedKeys = Object.keys(grouped).filter(function(key){
+    return !categories.some(function(category){
+      return category.key === key;
+    });
+  });
+
+  uncategorisedKeys.forEach(function(key){
+
+    const items = grouped[key] || [];
+
+    if(items.length === 0) return;
+
+    const originalName = items[0].category || "Other Products";
+
+    html += `
+
+      <section class="product-section" id="section-${mzSafe(key)}">
+
+        <div class="section-heading">
+
+          <h2>
+            🛍️ ${mzSafe(mzCategoryName(originalName))}
           </h2>
 
           <span>${items.length} ${t.results}</span>
@@ -1184,7 +1338,7 @@ function renderProducts(){
 }
 
 /* =====================================
-   SHOW ONLY AVAILABLE CATEGORY TABS
+   SHOW ONLY CATEGORIES WITH PRODUCTS
 ===================================== */
 
 function updateCategoryTabs(){
@@ -1224,61 +1378,76 @@ async function loadMZProducts(){
 
   const loading = document.getElementById("loading-message");
 
-  const {data,error} = await mzSupabase
-    .from("products")
-    .select("id, name, category, price, mrp, sizes, colors, description, image_url, image_urls")
-    .order("created_at",{ascending:false});
+  try{
 
-  if(error){
+    loading.style.display = "block";
+    loading.textContent = translations[currentLanguage].loading;
 
-    console.error("M&Z product loading error:",error);
+    // Load categories first
+    await loadMZCategories();
 
-    loading.textContent =
-      "Products could not be loaded. Please try again later.";
+    // Then load products
+    const {data,error} = await mzSupabase
+      .from("products")
+      .select("id, name, category, price, mrp, sizes, colors, description, image_url, image_urls")
+      .order("created_at",{ascending:false});
 
-    return;
+    if(error){
+      throw error;
+    }
 
-  }
+    allProducts = data || [];
 
-  allProducts = data || [];
+    renderCategoryTabs();
 
-  loading.style.display = "none";
+    loading.style.display = "none";
 
-  if(allProducts.length === 0){
+    if(allProducts.length === 0){
+
+      loading.style.display = "block";
+
+      loading.textContent =
+        translations[currentLanguage].noProducts;
+
+      return;
+
+    }
+
+    renderProducts();
+
+    /* OPEN A SHARED PRODUCT LINK */
+
+    if(window.location.hash.startsWith("#product-")){
+
+      const targetId = decodeURIComponent(
+        window.location.hash.substring(1)
+      );
+
+      setTimeout(function(){
+
+        const target = document.getElementById(targetId);
+
+        if(target){
+
+          target.scrollIntoView({
+            behavior:"smooth",
+            block:"center"
+          });
+
+        }
+
+      },400);
+
+    }
+
+  }catch(error){
+
+    console.error("M&Z website loading error:",error);
 
     loading.style.display = "block";
 
     loading.textContent =
-      translations[currentLanguage].noProducts;
-
-    return;
-
-  }
-
-  renderProducts();
-
-  /* OPEN A SHARED PRODUCT LINK */
-
-  if(window.location.hash.startsWith("#product-")){
-
-    const targetId = decodeURIComponent(
-      window.location.hash.substring(1)
-    );
-
-    setTimeout(function(){
-
-      const target = document.getElementById(targetId);
-
-      if(target){
-
-        target.scrollIntoView({
-          behavior:"smooth",
-          block:"center"
-        });
-
-      }
-
-    },400);
+      "We could not load the collection. Please refresh the page.";
 
   }
 
@@ -1336,8 +1505,6 @@ function setLang(language){
 
   document.getElementById("product-search").placeholder = t.search;
 
-  document.getElementById("tab-all").textContent = t.all;
-
   document.getElementById("hero-label").textContent = t.heroLabel;
   document.getElementById("hero-title").textContent = t.heroTitle;
   document.getElementById("hero-description").textContent = t.heroDescription;
@@ -1346,15 +1513,7 @@ function setLang(language){
   document.getElementById("collection-title").textContent = t.collection;
   document.getElementById("collection-subtitle").textContent = t.subtitle;
 
-  categoryOrder.forEach(function(key){
-
-    const tab = document.getElementById("tab-" + key);
-
-    if(tab){
-      tab.textContent = categoryConfig[key][language];
-    }
-
-  });
+  renderCategoryTabs();
 
   if(allProducts.length){
 
